@@ -63,27 +63,47 @@ Elencamos abaixo com maior detalhe as seguintes funcionalidades do sistema de at
 1. **Clonar o Repositório:**
    ```bash
    git clone https://github.com/MarcosPauloMacedo/api_rest_spring
+   ```
 
-2. **Executar o Projeto:** Existe duas formas de executar o projeto: através do executável da aplicação: (`atendimentoApplication`) ou utilizando **Docker**.
+2. **Configurar as variáveis de ambiente:** a aplicação lê a conexão com o banco das variáveis abaixo (nenhuma credencial fica no código):
 
-    - 2.1 **Através do Executável da aplicação** 
+   | Variável | Descrição | Exemplo |
+   |---|---|---|
+   | `DATABASE_URL` | URL JDBC do MySQL | `jdbc:mysql://localhost:3306/atendimento` |
+   | `DATABASE_USERNAME` | Usuário do banco | `admin` |
+   | `DATABASE_PASSWORD` | Senha do banco | `sua_senha` |
 
-        **OBS**:Certifique-se de ter o ambiente Java configurado. (Java 11 ou superior e maven)
-        
-        Navegue até o diretório do projeto e execute.
+   Para rodar com Docker, copie `.env.example` para `.env` e preencha os valores:
+   ```bash
+   cp .env.example .env
+   ```
 
-    - 2.2 **Utilizando docker**: 
+3. **Executar o Projeto:** existem duas formas de executar o projeto: através do executável da aplicação (`atendimentoApplication`) ou utilizando **Docker**.
 
-        Certifique-se de ter o Docker instalado e em execução.
-        Navegue até a raiz do projeto e execute: `docker-compose up`
+    - 3.1 **Através do Executável da aplicação**
 
-        Isso criará o build do projeto e a imagem da aplicação, além de iniciar o contêiner.
+        **OBS**: certifique-se de ter o ambiente Java configurado (Java 11 ou superior e Maven) e as variáveis de ambiente exportadas:
+        ```bash
+        export DATABASE_URL=jdbc:mysql://localhost:3306/atendimento
+        export DATABASE_USERNAME=admin
+        export DATABASE_PASSWORD=sua_senha
+        ./mvnw spring-boot:run
+        ```
 
-    **Após a execução do projeto**, pode utilizar tanto a porta da aplicação quanto a documentação do swagger.
+    - 3.2 **Utilizando Docker**:
 
-3. **Porta do projeto**: `localhost:8081/atendimento/prontuarios`
+        Certifique-se de ter o Docker instalado e em execução, com o `.env` preenchido. Na raiz do projeto execute:
+        ```bash
+        docker compose up --build
+        ```
 
-4. **Documentação do projeto**: `http://localhost:8081/atendimento/swagger-ui/index.html#/`
+        Isso sobe o MySQL, cria o build do projeto e inicia o contêiner da aplicação.
+
+    **Após a execução do projeto**, pode utilizar tanto a porta da aplicação quanto a documentação do Swagger.
+
+4. **Porta do projeto**: `localhost:8081/atendimento/prontuarios`
+
+5. **Documentação do projeto**: `http://localhost:8081/atendimento/swagger-ui/index.html#/`
 
 
 ### 5. DIAGRAMA

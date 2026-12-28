@@ -1,13 +1,29 @@
-version: '3.8'
-
 services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: atendimento
+      MYSQL_USER: ${DATABASE_USERNAME:-admin}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:?defina DATABASE_PASSWORD no arquivo .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no arquivo .env}
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
   atendimento:
     ports:
       - 8081:8081
-    build: 
+    build:
       context: .
       dockerfile: Dockerfile
     environment:
       - DATABASE_URL=jdbc:mysql://mysql:3306/atendimento
-      - DATABASE_USERNAME=admin
-      - DATABASE_PASSWORD=admin123
+      - DATABASE_USERNAME=${DATABASE_USERNAME:-admin}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:?defina DATABASE_PASSWORD no arquivo .env}
+    depends_on:
+      mysql:
+        condition: service_healthy
